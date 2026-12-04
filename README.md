@@ -1,7 +1,7 @@
 # Gestion scolaire — écoles primaires, collèges et lycées du Bénin
 
 Application web (SaaS + PWA) de gestion scolaire, du CI à la Terminale.
-Référence : `docs/` — cahier des charges fonctionnel et technique V1 (13 modules métier, 4 modules de support).
+Référence : cahier des charges fonctionnel et technique V1 (13 modules métier, 4 modules de support).
 
 ## Architecture
 
@@ -19,7 +19,6 @@ Navigateur / PWA ──► gateway (Spring Cloud Gateway, :8080) ──► backe
 | `gateway/`  | Spring Cloud Gateway : point d'entrée unique, vérification JWT, routage |
 | `backend/`  | Java 21, Spring Boot 3.5, Spring Modulith, JPA + Flyway, JobRunr, Thymeleaf, springdoc |
 | `infra/`    | `docker-compose.yml` : PostgreSQL, Keycloak (realm `school`), MinIO, Gotenberg, Mailpit |
-| `docs/`     | Cahier des charges et documentation |
 
 ### Modules du serveur (`backend/src/main/java/com/schoolmanagement/`)
 

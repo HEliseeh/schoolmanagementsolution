@@ -1,0 +1,179 @@
+/*
+ * Design system "School Management Solution" (namespace sms).
+ * Source : canevas "Écrans clés", fichier project/ds/sms/tokens.json. Garder ce fichier aligné.
+ * Thème sombre : classe .app-dark sur <html> (même sélecteur que PrimeNG).
+ */
+
+:root {
+  --sms-bg-page: #f4f5f4;
+  --sms-surface: #ffffff;
+  --sms-surface-soft: #eef1f0;
+  --sms-line: #e1e5e3;
+  --sms-line-soft: #eceeed;
+  --sms-ink: #15201f;
+  --sms-ink-muted: #56635f;
+  --sms-ink-faint: #8a9491; /* placeholders uniquement, jamais un texte à lire */
+  --sms-ink-locked: #a9b2af; /* entrée de menu verrouillée */
+  --sms-hero: #12262a;
+  --sms-on-hero: #ffffff;
+  --sms-action: #12262a;
+  --sms-on-action: #ffffff;
+  --sms-action-hover: #1d4f52;
+  --sms-accent: #2c7a7b;
+  --sms-nav-active: #12262a;
+  --sms-pastel-peach: #fde3c0;
+  --sms-pastel-lavender: #c3b5f7;
+  --sms-pastel-lime: #e8f55a;
+  --sms-pastel-mint: #cfe8e3;
+  --sms-ink-on-pastel: #15201f;
+  --sms-chart-line: #9b86ee;
+  --sms-success-bg: #e6f3d8;
+  --sms-success: #3f6b14;
+  --sms-success-dot: #5b9a2a;
+  --sms-warning-bg: #fdf0d2;
+  --sms-warning: #8a4b08;
+  --sms-warning-dot: #c9831a;
+  --sms-danger-bg: #fbe3e1;
+  --sms-danger: #a8302a;
+  --sms-danger-dot: #c2453b;
+  --sms-danger-solid: #a8302a;
+  --sms-info-bg: #e3edf8;
+  --sms-info: #2b5f9e;
+  --sms-info-dot: #3b78c2;
+  --sms-neutral-dot: #8a9794;
+  --sms-notification: #e2553f;
+}
+
+.app-dark {
+  --sms-bg-page: #0e1719;
+  --sms-surface: #172427;
+  --sms-surface-soft: #1f2f33;
+  --sms-line: #263438;
+  --sms-line-soft: #22323a;
+  --sms-ink: #e6ecea;
+  --sms-ink-muted: #93a39f;
+  --sms-ink-faint: #5d6d69;
+  --sms-ink-locked: #5d6d69;
+  --sms-hero: #20363a;
+  --sms-action: #e6ecea;
+  --sms-on-action: #12262a;
+  --sms-action-hover: #ffffff;
+  --sms-accent: #7cc4bd;
+  --sms-nav-active: #e8f55a;
+  --sms-pastel-mint: #24494a;
+  --sms-success-bg: #203b25;
+  --sms-success: #a9d68a;
+  --sms-warning-bg: #3a3019;
+  --sms-warning: #f2c46b;
+  --sms-danger-bg: #41231f;
+  --sms-danger: #f19a8f;
+  --sms-info-bg: #1d2c3f;
+  --sms-info: #9cc2ef;
+}
+
+/* Utilitaires Tailwind : bg-surface, text-ink-muted, rounded-lg, text-page-title, p-s4… */
+@theme inline {
+  --font-sans: "Outfit Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-page: var(--sms-bg-page);
+  --color-surface: var(--sms-surface);
+  --color-surface-soft: var(--sms-surface-soft);
+  --color-line: var(--sms-line);
+  --color-line-soft: var(--sms-line-soft);
+  --color-ink: var(--sms-ink);
+  --color-ink-muted: var(--sms-ink-muted);
+  --color-ink-faint: var(--sms-ink-faint);
+  --color-ink-locked: var(--sms-ink-locked);
+  --color-hero: var(--sms-hero);
+  --color-on-hero: var(--sms-on-hero);
+  --color-action: var(--sms-action);
+  --color-on-action: var(--sms-on-action);
+  --color-action-hover: var(--sms-action-hover);
+  --color-accent: var(--sms-accent);
+  --color-nav-active: var(--sms-nav-active);
+  --color-peach: var(--sms-pastel-peach);
+  --color-lavender: var(--sms-pastel-lavender);
+  --color-lime: var(--sms-pastel-lime);
+  --color-mint: var(--sms-pastel-mint);
+  --color-ink-on-pastel: var(--sms-ink-on-pastel);
+  --color-chart-line: var(--sms-chart-line);
+  --color-success-bg: var(--sms-success-bg);
+  --color-success: var(--sms-success);
+  --color-success-dot: var(--sms-success-dot);
+  --color-warning-bg: var(--sms-warning-bg);
+  --color-warning: var(--sms-warning);
+  --color-warning-dot: var(--sms-warning-dot);
+  --color-danger-bg: var(--sms-danger-bg);
+  --color-danger: var(--sms-danger);
+  --color-danger-dot: var(--sms-danger-dot);
+  --color-danger-solid: var(--sms-danger-solid);
+  --color-info-bg: var(--sms-info-bg);
+  --color-info: var(--sms-info);
+  --color-info-dot: var(--sms-info-dot);
+  --color-neutral-dot: var(--sms-neutral-dot);
+  --color-notification: var(--sms-notification);
+
+  /* Typographie */
+  --text-hero: 30px;
+  --text-hero--line-height: 38px;
+  --text-hero--font-weight: 500;
+  --text-hero--letter-spacing: -0.01em;
+  --text-page-title: 24px;
+  --text-page-title--line-height: 30px;
+  --text-page-title--font-weight: 600;
+  --text-section: 20px;
+  --text-section--line-height: 26px;
+  --text-section--font-weight: 600;
+  --text-card-title: 17px;
+  --text-card-title--line-height: 21px;
+  --text-card-title--font-weight: 600;
+  --text-stat: 34px;
+  --text-stat--line-height: 40px;
+  --text-stat--font-weight: 500;
+  --text-stat--letter-spacing: -0.02em;
+  --text-grade: 15px;
+  --text-grade--line-height: 20px;
+  --text-grade--font-weight: 500;
+  --text-amount: 15px;
+  --text-amount--line-height: 22px;
+  --text-amount--font-weight: 500;
+  --text-nav: 15px;
+  --text-nav--line-height: 20px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-body-strong: 15px;
+  --text-body-strong--line-height: 20px;
+  --text-body-strong--font-weight: 600;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-label--font-weight: 500;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-button: 14px;
+  --text-button--line-height: 18px;
+  --text-button--font-weight: 600;
+
+  /* Espacements */
+  --spacing-s1: 4px;
+  --spacing-s2: 8px;
+  --spacing-s3: 14px;
+  --spacing-s4: 18px;
+  --spacing-s5: 28px;
+  --spacing-s6: 44px;
+
+  /* Rayons */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Ombres : aucune carte n'a d'ombre ; modale et volet du bas seulement */
+  --shadow-modal: 0 16px 40px rgba(18, 38, 42, 0.18);
+
+  /* Tailles */
+  --spacing-row-compact: 40px;
+  --spacing-row-comfortable: 56px;
+  --spacing-touch: 44px;
+  --spacing-sidebar: 240px;
+  --container-content: 1280px;
+}
