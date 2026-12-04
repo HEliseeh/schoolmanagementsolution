@@ -12,9 +12,8 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
-
 import { routes } from './app.routes';
+import { SmsPreset } from './core/theme/sms-preset';
 
 registerLocaleData(localeFr);
 
@@ -25,7 +24,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withFetch()),
     provideAnimationsAsync(),
-    providePrimeNG({ theme: { preset: Aura, options: { darkModeSelector: false } } }),
+    // Thème du design system ; mode sombre via la classe .app-dark sur <html>
+    providePrimeNG({ theme: { preset: SmsPreset, options: { darkModeSelector: '.app-dark' } } }),
     // Interface en francais, montants FCFA avec separateur de milliers (ENF-04)
     { provide: LOCALE_ID, useValue: 'fr' },
     provideServiceWorker('ngsw-worker.js', {

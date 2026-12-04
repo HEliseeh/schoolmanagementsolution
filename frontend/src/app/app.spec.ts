@@ -14,6 +14,6 @@ describe('App', () => {
   it('should create the app shell', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Gestion scolaire');
+    expect(fixture.nativeElement.textContent).toContain('School Management Solution');
   });
 });

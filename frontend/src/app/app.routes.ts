@@ -1,13 +1,13 @@
 import { Routes } from '@angular/router';
 
-import { APP_MODULES } from './core/navigation/modules';
+import { NAV_LINKS } from './core/navigation/navigation';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'tableau-de-bord' },
-  ...APP_MODULES.map((m) => ({
-    path: m.path,
-    title: m.label,
-    data: { code: m.code, title: m.label },
+  ...NAV_LINKS.map((link) => ({
+    path: link.path,
+    title: link.label,
+    data: { code: link.code, title: link.label, screen: link.screen },
     loadComponent: () =>
       import('./features/placeholder/placeholder-page').then((c) => c.PlaceholderPage),
   })),
