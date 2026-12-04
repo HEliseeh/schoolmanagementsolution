@@ -1,0 +1,87 @@
+server:
+  port: 8081
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: school-backend
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/school}
+    username: ${DB_USER:school}
+    password: ${DB_PASSWORD:school}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/school}
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 20MB
+  modulith:
+    events:
+      jdbc:
+        schema-initialization:
+          enabled: true
+
+jobrunr:
+  background-job-server:
+    enabled: true
+  dashboard:
+    enabled: ${JOBRUNR_DASHBOARD:true}
+    port: 8000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+# Integrations externes (CDC 6.2) - valeurs de developpement
+app:
+  storage:
+    endpoint: ${S3_ENDPOINT:http://localhost:9000}
+    bucket: ${S3_BUCKET:school-files}
+    access-key: ${S3_ACCESS_KEY:minioadmin}
+    secret-key: ${S3_SECRET_KEY:minioadmin}
+  gotenberg:
+    url: ${GOTENBERG_URL:http://localhost:3000}
+  payment:
+    provider: ${PAYMENT_PROVIDER:fedapay}   # fedapay | kkiapay
+    api-key: ${PAYMENT_API_KEY:}
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET:}
+  sms:
+    api-url: ${SMS_API_URL:}
+    api-key: ${SMS_API_KEY:}
+  whatsapp:
+    phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+    access-token: ${WHATSAPP_ACCESS_TOKEN:}
+  vision:
+    api-url: ${VISION_API_URL:}
+    api-key: ${VISION_API_KEY:}

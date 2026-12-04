@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: school-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/school}
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+                allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+                allowed-headers: '*'
+                allow-credentials: true
+          default-filters:
+            - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+          routes:
+            - id: backend-api
+              uri: ${BACKEND_URL:http://localhost:8081}
+              predicates:
+                - Path=/api/**
+            - id: backend-docs
+              uri: ${BACKEND_URL:http://localhost:8081}
+              predicates:
+                - Path=/v3/api-docs/**
+# TODO limitation des abus (CDC 6.4) : RequestRateLimiter exige Redis, exclu par le CDC ;
+# prevoir un filtre en memoire (ex. Bucket4j) par utilisateur / IP.
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

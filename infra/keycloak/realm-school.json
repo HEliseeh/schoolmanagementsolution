@@ -1,0 +1,62 @@
+{
+  "realm": "school",
+  "enabled": true,
+  "displayName": "Gestion scolaire",
+  "internationalizationEnabled": true,
+  "supportedLocales": ["fr"],
+  "defaultLocale": "fr",
+  "organizationsEnabled": true,
+  "ssoSessionIdleTimeout": 1800,
+  "offlineSessionIdleTimeout": 2592000,
+  "accessTokenLifespan": 300,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      { "name": "fondateur", "description": "Pilotage global, finances, vue consolidee" },
+      { "name": "directeur", "description": "Pilotage pedagogique et administratif" },
+      { "name": "censeur", "description": "Organisation pedagogique" },
+      { "name": "surveillant_general", "description": "Assiduite et discipline" },
+      { "name": "secretaire", "description": "Accueil et dossiers" },
+      { "name": "comptable", "description": "Frais et recettes" },
+      { "name": "enseignant", "description": "Cours, notes, appel" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "school-frontend",
+      "name": "Application web et PWA",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:4200/*"],
+      "webOrigins": ["http://localhost:4200"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "fondateur",
+      "enabled": true,
+      "firstName": "Demo",
+      "lastName": "Fondateur",
+      "email": "fondateur@example.test",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "fondateur", "temporary": false }],
+      "realmRoles": ["fondateur"]
+    },
+    {
+      "username": "enseignant",
+      "enabled": true,
+      "firstName": "Demo",
+      "lastName": "Enseignant",
+      "email": "enseignant@example.test",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "enseignant", "temporary": false }],
+      "realmRoles": ["enseignant"]
+    }
+  ]
+}
